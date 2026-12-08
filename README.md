@@ -48,7 +48,7 @@ smart-dorm/
 
 ## 六、测试说明
 
-在 DevEco Studio 中打开 `entry/src/ohosTest/ets/test/RuleEngineTest.ets`，右键运行 ohosTest 单元测试；也可在命令行通过 `aa test -b com.example.smartdorm -m entry_test -s unittest OpenHarmonyTestRunner` 触发。用例覆盖：双条件触发、单条件补光、阈值等值边界、优先级冲突覆盖、空条件/非法阈值、环境越界兜底、停用规则跳过。在手机模拟器上真实运行结果为：Tests run: 7，Failure: 0，Error: 0，Pass: 7，Ignore: 0，全部通过。
+在 DevEco Studio 中打开 `entry/src/ohosTest/ets/test/RuleEngineTest.ets`，右键运行 ohosTest 单元测试；也可在命令行通过 `aa test -b com.example.smartdorm -m entry_test -s unittest OpenHarmonyTestRunner` 触发。用例覆盖：双条件触发、单条件补光、阈值等值边界、优先级冲突覆盖、空条件/非法阈值、环境越界兜底、停用规则跳过。在手机模拟器上真实运行结果为：Tests run: 7，Failure: 0，Error: 0，Pass: 7，Ignore: 0，全部通过。完整控制台日志见 [docs/ohosTest-测试日志.txt](docs/ohosTest-测试日志.txt)。
 
 ## 七、运行截图
 
