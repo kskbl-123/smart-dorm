@@ -59,7 +59,7 @@ export class PreferenceStore {
   }
 
   loadEnv(): EnvContext {
-    return this.getJson<EnvContext>(KEY_ENV, { temperature: 26, light: 300, air: 40 })
+    return this.getJson<EnvContext>(KEY_ENV, { temperature: 30, light: 300, air: 70 })
   }
 
   saveDevices(states: Record<DeviceType, DeviceState>): void {

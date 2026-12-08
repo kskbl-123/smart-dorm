@@ -1,7 +1,7 @@
 import { describe, it, expect } from '@ohos/hypium'
 import { RuleEngine, matchCondition } from '../../../main/ets/engine/RuleEngine'
 import {
-  Condition, DeviceType, EnvContext, EnvField, Operator, Rule, RuleAction
+  Condition, DeviceType, EnvContext, EnvField, Logic, Operator, Rule, RuleAction
 } from '../../../main/ets/model/Models'
 
 interface RuleSeed {
@@ -9,7 +9,7 @@ interface RuleSeed {
   name?: string
   enabled?: boolean
   priority?: number
-  logic?: string
+  logic?: Logic
   conditions: Condition[]
   actions: RuleAction[]
   remark?: string
@@ -132,7 +132,7 @@ export default function ruleEngineTest(): void {
       expect(crashed).assertFalse()
     })
 
-    // 补充：停用规则不参与评估
+    // 补充：停用规则不参与评估，不进入执行记录，也不改变设备状态
     it('disabled_rule_is_skipped', 0, () => {
       const rule: Rule = makeRule({
         enabled: false,
@@ -140,7 +140,7 @@ export default function ruleEngineTest(): void {
         actions: [{ device: DeviceType.LIGHT, targetPower: true, level: 1 }]
       })
       const result = new RuleEngine().run(baseEnv, [rule])
-      expect(result.records[0].triggered).assertFalse()
+      expect(result.records.length).assertEqual(0)
       expect(result.deviceStates[DeviceType.LIGHT].power).assertFalse()
     })
   })

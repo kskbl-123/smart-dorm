@@ -83,7 +83,7 @@ export class DormViewModel {
   private store: PreferenceStore = new PreferenceStore()
 
   rules: Rule[] = []
-  env: EnvContext = { temperature: 26, light: 300, air: 40 }
+  env: EnvContext = { temperature: 30, light: 300, air: 70 }
   deviceStates: Record<DeviceType, DeviceState> | null = null
   records: RuleRecord[] = []
 
