@@ -7,6 +7,10 @@
     {
       "name": "ability_desc",
       "value": "应用入口"
+    },
+    {
+      "name": "ability_label",
+      "value": "联动实验室"
     }
   ]
 }

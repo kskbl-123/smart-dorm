@@ -23,8 +23,13 @@ struct Index {
 
   private refresh(): void {
     this.rules = this.viewModel.rules.slice()
-    this.env = { ...this.viewModel.env }
-    this.devices = this.viewModel.deviceStates ? JSON.parse(JSON.stringify(this.viewModel.deviceStates)) : null
+    this.env = {
+      temperature: this.viewModel.env.temperature,
+      light: this.viewModel.env.light,
+      air: this.viewModel.env.air
+    }
+    this.devices = this.viewModel.deviceStates ?
+      JSON.parse(JSON.stringify(this.viewModel.deviceStates)) : null
     this.records = this.viewModel.records.slice()
   }
 
@@ -42,6 +47,23 @@ struct Index {
   private removeRule(id: string): void {
     this.viewModel.removeRule(id)
     this.refresh()
+  }
+
+  private deviceState(t: DeviceType): DeviceState | null {
+    return this.devices ? this.devices[t] : null
+  }
+
+  private deviceOn(t: DeviceType): boolean {
+    const st = this.deviceState(t)
+    return st != null && st.power
+  }
+
+  private deviceText(t: DeviceType): string {
+    const st = this.deviceState(t)
+    if (st && st.power) {
+      return st.level > 0 ? `开启 · 档位${st.level}` : '开启'
+    }
+    return '关闭'
   }
 
   private deviceList(): DeviceType[] {
@@ -79,11 +101,10 @@ struct Index {
         Column({ space: 8 }) {
           Text('设备状态').fontSize(15).fontWeight(FontWeight.Medium).width('100%')
           ForEach(this.deviceList(), (t: DeviceType) => {
-            const st = this.devices ? this.devices[t] : null
             Row() {
               Text(DEVICE_NAME[t]).width('30%')
-              Text(st && st.power ? `开启${st.level > 0 ? ` · 档位${st.level}` : ''}` : '关闭')
-                .fontColor(st && st.power ? '#1664FF' : '#666')
+              Text(this.deviceText(t))
+                .fontColor(this.deviceOn(t) ? '#1664FF' : '#666')
               Blank()
             }.padding(10).width('100%').backgroundColor('#FFFFFF').borderRadius(8)
           })
@@ -100,7 +121,7 @@ struct Index {
             Column({ space: 4 }) {
               Row() {
                 Text(rule.name).fontWeight(FontWeight.Medium).layoutWeight(1)
-                Switch().checked(rule.enabled)
+                Toggle({ type: ToggleType.Switch, isOn: rule.enabled })
                   .onChange(() => this.toggleRule(rule.id))
               }.width('100%')
               Text(`优先级 ${rule.priority} · ${rule.conditions.map(c =>

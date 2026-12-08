@@ -1,9 +1,8 @@
 {
+  "modelVersion": "5.0.0",
   "name": "smart-dorm",
   "version": "1.0.0",
   "description": "智能宿舍自动化规则编排应用",
-  "main": "",
-  "author": "",
-  "license": "Apache-2.0",
-  "dependencies": {}
+  "dependencies": {},
+  "devDependencies": {}
 }

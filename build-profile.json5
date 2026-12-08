@@ -5,7 +5,8 @@
       {
         "name": "default",
         "signingConfig": "default",
-        "compatibleSdkVersion": 26,
+        "compatibleSdkVersion": "26.0.1",
+        "targetSdkVersion": "26.0.1",
         "runtimeOS": "HarmonyOS"
       }
     ],
@@ -19,7 +20,10 @@
       "name": "entry",
       "srcPath": "./entry",
       "targets": [
-        { "name": "default", "applyToProducts": ["default"] }
+        {
+          "name": "default",
+          "applyToProducts": ["default"]
+        }
       ]
     }
   ]

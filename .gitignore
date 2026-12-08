@@ -1,7 +1,8 @@
-/build/
+**/build/
+**/oh_modules/
 /.hvigor/
 /.idea/
-/*.iml
-/oh_modules/
-/.cxx/
+*.iml
+**/.cxx/
 /local.properties
+**/*.log

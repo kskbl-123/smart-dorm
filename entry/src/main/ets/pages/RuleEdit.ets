@@ -28,6 +28,11 @@ struct RuleEdit {
   private devices: DeviceType[] = [DeviceType.LIGHT, DeviceType.AIR_CONDITIONER,
     DeviceType.CURTAIN, DeviceType.FAN]
 
+  private fieldOptions: SelectOption[] = this.fields.map((f: EnvField): SelectOption => ({ value: f }))
+  private opOptions: SelectOption[] = this.ops.map((o: Operator): SelectOption => ({ value: o }))
+  private deviceOptions: SelectOption[] = this.devices.map((d: DeviceType): SelectOption => ({ value: d }))
+  private onOffOptions: SelectOption[] = [{ value: '开' }, { value: '关' }]
+
   aboutToAppear(): void {
     const context = getContext(this) as common.UIAbilityContext
     this.viewModel.init(context)
@@ -115,24 +120,24 @@ struct RuleEdit {
 
         Text('条件一').fontWeight(FontWeight.Medium)
         Row() {
-          Select(this.fields.map((f: EnvField) => ({ value: f })))
+          Select(this.fieldOptions)
             .selected(this.field1).onSelect((i: number) => { this.field1 = i })
-          Select(this.ops.map((o: Operator) => ({ value: o })))
+          Select(this.opOptions)
             .selected(this.op1).onSelect((i: number) => { this.op1 = i })
           TextInput({ placeholder: '阈值', text: this.threshold1 })
             .layoutWeight(1).onChange((v: string) => { this.threshold1 = v })
         }
 
         Row() {
-          Checkbox().checked(this.hasSecond)
+          Checkbox().select(this.hasSecond)
             .onChange((v: boolean) => { this.hasSecond = v })
           Text('添加第二个条件（AND）')
         }
         if (this.hasSecond) {
           Row() {
-            Select(this.fields.map((f: EnvField) => ({ value: f })))
+            Select(this.fieldOptions)
               .selected(this.field2).onSelect((i: number) => { this.field2 = i })
-            Select(this.ops.map((o: Operator) => ({ value: o })))
+            Select(this.opOptions)
               .selected(this.op2).onSelect((i: number) => { this.op2 = i })
             TextInput({ placeholder: '阈值', text: this.threshold2 })
               .layoutWeight(1).onChange((v: string) => { this.threshold2 = v })
@@ -141,9 +146,9 @@ struct RuleEdit {
 
         Text('动作').fontWeight(FontWeight.Medium)
         Row() {
-          Select(this.devices.map((d: DeviceType) => ({ value: d })))
+          Select(this.deviceOptions)
             .selected(this.device).onSelect((i: number) => { this.device = i })
-          Select([{ value: '开' }, { value: '关' }])
+          Select(this.onOffOptions)
             .selected(this.targetOn ? 0 : 1)
             .onSelect((i: number) => { this.targetOn = i === 0 })
           TextInput({ placeholder: '档位', text: this.level })
