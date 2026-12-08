@@ -36,7 +36,7 @@ smart-dorm/
 │       ├── pages/                # Index.ets 主页、RuleEdit.ets 编辑页
 │       └── entryability/
 │   └── src/ohosTest/ets/test/   # 单元测试 RuleEngineTest.ets
-└── docs/                         # 软件需求说明书
+└── docs/                         # 需求说明书、测试日志、运行截图与录屏
 ```
 
 ## 五、运行方法
@@ -50,11 +50,17 @@ smart-dorm/
 
 在 DevEco Studio 中打开 `entry/src/ohosTest/ets/test/RuleEngineTest.ets`，右键运行 ohosTest 单元测试；也可在命令行通过 `aa test -b com.example.smartdorm -m entry_test -s unittest OpenHarmonyTestRunner` 触发。用例覆盖：双条件触发、单条件补光、阈值等值边界、优先级冲突覆盖、空条件/非法阈值、环境越界兜底、停用规则跳过。在手机模拟器上真实运行结果为：Tests run: 7，Failure: 0，Error: 0，Pass: 7，Ignore: 0，全部通过。完整控制台日志见 [docs/ohosTest-测试日志.txt](docs/ohosTest-测试日志.txt)。
 
-## 七、运行截图
+## 七、运行录屏
 
-初始主页（默认环境 30℃、光照 300、空气指数 70，四类设备初始关闭）：
+完整运行演示录屏（冷启动联动 → 执行记录 → 强制停止进程后重启恢复）：
 
-![初始主页](docs/screenshots/01-home-initial.jpeg)
+[运行演示录屏 demo-run.mp4](docs/screenshots/demo-run.mp4)
+
+## 八、运行截图
+
+主页默认环境为 30℃、光照 300lux、空气指数 70；高温高湿规则触发后空调与风扇联动开启：
+
+![主页联动](docs/screenshots/01-home-initial.jpeg)
 
 高温高湿场景演练后，空调开启至 26℃、风扇进入 2 档：
 
@@ -68,7 +74,7 @@ smart-dorm/
 
 ![重启恢复](docs/screenshots/04-recover.jpeg)
 
-## 八、交付说明
+## 九、交付说明
 
 - GitHub 仓库地址与个人账号见个人报告基本信息表。
-- 界面截图见本仓库“运行截图”章节，运行效果与数据恢复对比见个人报告“运行与总结”章节。
+- 界面截图与运行录屏见本仓库“运行截图 / 运行录屏”章节，运行效果与数据恢复对比见个人报告“运行与总结”章节。
