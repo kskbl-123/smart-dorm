@@ -48,9 +48,27 @@ smart-dorm/
 
 ## 六、测试说明
 
-在 DevEco Studio 中打开 `entry/src/ohosTest/ets/test/RuleEngineTest.ets`，右键运行 ohosTest 单元测试。用例覆盖：双条件触发、单条件补光、阈值等值边界、优先级冲突覆盖、空条件/非法阈值、环境越界兜底、停用规则跳过。
+在 DevEco Studio 中打开 `entry/src/ohosTest/ets/test/RuleEngineTest.ets`，右键运行 ohosTest 单元测试；也可在命令行通过 `aa test -b com.example.smartdorm -m entry_test -s unittest OpenHarmonyTestRunner` 触发。用例覆盖：双条件触发、单条件补光、阈值等值边界、优先级冲突覆盖、空条件/非法阈值、环境越界兜底、停用规则跳过。在手机模拟器上真实运行结果为：Tests run: 7，Failure: 0，Error: 0，Pass: 7，Ignore: 0，全部通过。
 
-## 七、交付说明
+## 七、运行截图
+
+初始主页（默认环境 30℃、光照 300、空气指数 70，四类设备初始关闭）：
+
+![初始主页](docs/screenshots/01-home-initial.jpeg)
+
+高温高湿场景演练后，空调开启至 26℃、风扇进入 2 档：
+
+![演练触发](docs/screenshots/02-run-triggered.jpeg)
+
+执行记录区：已触发规则列出条件快照与设备动作，未满足条件的规则记为未触发：
+
+![执行记录](docs/screenshots/03-records.jpeg)
+
+强制停止进程后重新进入，环境与设备状态从本地 Preferences 完整恢复：
+
+![重启恢复](docs/screenshots/04-recover.jpeg)
+
+## 八、交付说明
 
 - GitHub 仓库地址与个人账号见个人报告基本信息表。
-- 运行录屏与界面截图见仓库 README 及报告“运行效果”章节。
+- 界面截图见本仓库“运行截图”章节，运行效果与数据恢复对比见个人报告“运行与总结”章节。
