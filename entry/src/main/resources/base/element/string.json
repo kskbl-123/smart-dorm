@@ -1,0 +1,12 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "智能宿舍自动化规则编排模块"
+    },
+    {
+      "name": "ability_desc",
+      "value": "应用入口"
+    }
+  ]
+}
