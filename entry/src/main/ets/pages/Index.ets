@@ -10,7 +10,7 @@ import {
 struct Index {
   @State viewModel: DormViewModel = new DormViewModel()
   @State rules: Rule[] = []
-  @State env: EnvContext = { temperature: 26, light: 300, air: 40 }
+  @State env: EnvContext = { temperature: 30, light: 300, air: 70 }
   @State devices: Record<DeviceType, DeviceState> | null = null
   @State records: RuleRecord[] = []
 
